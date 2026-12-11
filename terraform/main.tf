@@ -18,6 +18,7 @@ resource "render_postgres" "db" {
 # wiring the credential in keeps the lab working for a private package too.
 # ---------------------------------------------------------------------------
 resource "render_registry_credential" "ghcr" {
+  count      = var.ghcr_token != "" ? 1 : 0
   name       = "pizzawsb-ghcr"
   registry   = "GITHUB"
   username   = var.github_username
@@ -39,7 +40,7 @@ resource "render_web_service" "web" {
     image = {
       image_url              = var.ghcr_image_url
       tag                    = var.image_tag
-      registry_credential_id = render_registry_credential.ghcr.id
+      registry_credential_id = var.ghcr_token != "" ? render_registry_credential.ghcr[0].id : null
     }
   }
 

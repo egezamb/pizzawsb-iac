@@ -35,8 +35,9 @@ variable "github_username" {
 
 variable "ghcr_token" {
   type        = string
-  description = "GitHub Personal Access Token with read:packages scope, used by Render to pull the private GHCR image."
+  description = "Optional. GitHub PAT with read:packages, only needed if the GHCR package is PRIVATE. Leave empty when the package is public."
   sensitive   = true
+  default     = ""
 }
 
 variable "db_name" {
