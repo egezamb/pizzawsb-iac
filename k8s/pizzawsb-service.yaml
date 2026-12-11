@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pizzawsb
+  namespace: pizzawsb
+  labels:
+    app: pizzawsb
+spec:
+  # NodePort so the app is reachable from outside the cluster in the lab
+  # (http://<node-ip>:30080). The Service load-balances across all ready
+  # pods, which is what the horizontal-scaling experiment verifies.
+  type: NodePort
+  selector:
+    app: pizzawsb
+  ports:
+    - port: 80
+      targetPort: 5000
+      nodePort: 30080
+      name: http

@@ -1,0 +1,10 @@
+# Local multi-node cluster for the Kubernetes lab (1 control-plane + 2 workers).
+# Create with:  kind create cluster --name pizzawsb --config k8s/kind-cluster.yaml
+# This mirrors the multi-node layout of the Killercoda playground so the same
+# manifests demonstrate scheduling across nodes, self-healing, and scaling.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker

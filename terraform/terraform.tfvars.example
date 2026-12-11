@@ -1,0 +1,17 @@
+# Copy this file to terraform.tfvars and fill in the real values.
+# terraform.tfvars is git-ignored and must NOT be committed or put in the .zip.
+
+render_api_key  = "rnd_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+render_owner_id = "usr-xxxxxxxxxxxxxxxxxxxx"
+
+# GHCR image (built and pushed by the GitHub Actions workflow)
+ghcr_image_url  = "ghcr.io/egezamb/pizzawsb"
+image_tag       = "latest"
+github_username = "egezamb"
+ghcr_token      = "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx" # PAT with read:packages
+
+# Optional overrides (defaults shown)
+region           = "frankfurt"
+db_name          = "appdb"
+db_user          = "appuser"
+postgres_version = "16"

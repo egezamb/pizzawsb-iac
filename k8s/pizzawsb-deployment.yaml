@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pizzawsb
+  namespace: pizzawsb
+  labels:
+    app: pizzawsb
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pizzawsb
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0 # zero-downtime: never drop below the desired count
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: pizzawsb
+    spec:
+      containers:
+        - name: pizzawsb
+          image: ghcr.io/egezamb/pizzawsb:latest
+          # Use a locally loaded image on kind (`kind load docker-image ...`)
+          # without needing a pull secret. On Killercoda, make the GHCR package
+          # public so the node can pull it.
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+              name: http
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_DB
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi

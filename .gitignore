@@ -1,0 +1,19 @@
+# Secrets & local state
+*.tfvars
+!*.tfvars.example
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+__pycache__/
+*.pyc
+
+# Report build artifacts
+docs/*.pdf
