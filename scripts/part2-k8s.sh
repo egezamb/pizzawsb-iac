@@ -35,6 +35,7 @@ else
     kind create cluster --name "$CLUSTER" --config "$ROOT/k8s/kind-cluster.yaml"
 fi
 kubectl config use-context "kind-$CLUSTER" >/dev/null
+kubectl wait --for=condition=Ready nodes --all --timeout=120s >/dev/null
 cap "08-nodes.txt" "kubectl get nodes (1 control-plane + 2 workers)" \
   kubectl get nodes -o wide
 
