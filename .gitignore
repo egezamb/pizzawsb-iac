@@ -17,3 +17,6 @@ __pycache__/
 
 # Report build artifacts
 docs/*.pdf
+
+# Run outputs (your evidence — keep local)
+lab-logs/
