@@ -2,7 +2,7 @@
 # Managed PostgreSQL database (tier 3)
 # ---------------------------------------------------------------------------
 resource "render_postgres" "db" {
-  name          = "pizzawsb-db"
+  name          = var.db_display_name
   plan          = "free"
   region        = var.region
   version       = var.postgres_version
@@ -48,5 +48,14 @@ resource "render_web_service" "web" {
     DATABASE_URL = {
       value = render_postgres.db.connection_info.internal_connection_string
     }
+  }
+
+  # The provider marks connection_info as unknown whenever the database is
+  # updated, which would force a service update. On the free tier every service
+  # update fails ("maintenance mode can only be configured for non-free tier
+  # services"), and the internal connection string does not change on a DB
+  # rename, so env_vars is set once at creation and not diffed afterwards.
+  lifecycle {
+    ignore_changes = [env_vars]
   }
 }

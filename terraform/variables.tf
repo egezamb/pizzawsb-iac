@@ -63,3 +63,9 @@ variable "web_plan" {
   description = "Render plan for the web service. \"free\" needs no card; paid plans (starter, ...) need billing info."
   default     = "free"
 }
+
+variable "db_display_name" {
+  type        = string
+  description = "Display name of the Render PostgreSQL instance. Changing it is an in-place update."
+  default     = "pizzawsb-db"
+}

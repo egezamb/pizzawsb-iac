@@ -41,22 +41,27 @@ run() { # run <logfile> <banner> <cmd...>
   ( cd "$TF" && "$@" 2>&1 ) | tee >(sed -E 's/\x1b\[[0-9;]*m//g' > "$logfile")
 }
 
-run "01-init.txt"     "terraform init"     terraform init -no-color
-run "02-validate.txt" "terraform validate" terraform validate -no-color
-run "03-plan.txt"     "terraform plan"     terraform plan -no-color
+# Pass "update" as the first argument to resume at the in-place update step.
+if [[ "${1:-}" != "update" ]]; then
+  run "01-init.txt"     "terraform init"     terraform init -no-color
+  run "02-validate.txt" "terraform validate" terraform validate -no-color
+  run "03-plan.txt"     "terraform plan"     terraform plan -no-color
 
-echo; read -r -p ">>> Review the plan above (3 to add). Press ENTER to APPLY, Ctrl-C to abort. "
-run "04-apply.txt"    "terraform apply"    terraform apply -auto-approve -no-color
+  echo; read -r -p ">>> Review the plan above. Press ENTER to APPLY, Ctrl-C to abort. "
+  run "04-apply.txt"    "terraform apply"    terraform apply -auto-approve -no-color
 
-echo; echo ">>> Service URL:"
-( cd "$TF" && terraform output -raw web_service_url 2>/dev/null ) | tee "$LOG/05-url.txt"; echo
-echo ">>> Open that URL in a browser and screenshot the running app + the Render dashboard."
+  echo; echo ">>> Service URL:"
+  ( cd "$TF" && terraform output -raw web_service_url 2>/dev/null ) | tee "$LOG/05-url.txt"; echo
+  echo ">>> Open that URL in a browser and screenshot the running app + the Render dashboard."
+  echo; read -r -p ">>> Press ENTER to run the IN-PLACE UPDATE. "
+fi
 
-echo; read -r -p ">>> Press ENTER to run the IN-PLACE UPDATE (image_tag=v2). "
-run "06-update.txt"   "terraform apply (in-place update)" terraform apply -auto-approve -no-color -var=image_tag=v2
+# In-place update: rename the database. (Updating the web service itself fails on
+# Render's free tier, see the comment on render_web_service in main.tf.)
+run "06-update.txt"   "terraform apply (in-place update)" terraform apply -auto-approve -no-color -var=db_display_name=pizzawsb-db-v2
 
 echo; read -r -p ">>> Press ENTER to DESTROY everything. "
-run "07-destroy.txt"  "terraform destroy"  terraform destroy -auto-approve -no-color
+run "07-destroy.txt"  "terraform destroy"  terraform destroy -auto-approve -no-color -var=db_display_name=pizzawsb-db-v2
 
 echo; echo "DONE. Logs saved in $LOG"
 ls -1 "$LOG"
