@@ -8,7 +8,7 @@ render_owner_id = "usr-xxxxxxxxxxxxxxxxxxxx"
 ghcr_image_url  = "ghcr.io/egezamb/pizzawsb"
 image_tag       = "latest"
 github_username = "egezamb"
-ghcr_token      = "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx" # PAT with read:packages
+ghcr_token      = "" # only for a PRIVATE package: PAT with read:packages
 
 # Optional overrides (defaults shown)
 region           = "frankfurt"

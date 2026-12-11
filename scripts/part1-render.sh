@@ -16,6 +16,21 @@ if [[ ! -f "$TF/terraform.tfvars" ]]; then
   exit 1
 fi
 
+# Auto-fill render_owner_id from the API key if it is still the placeholder.
+if grep -q 'render_owner_id = "usr-x' "$TF/terraform.tfvars"; then
+  KEY=$(sed -nE 's/^render_api_key[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/p' "$TF/terraform.tfvars")
+  OWNER=$(curl -s https://api.render.com/v1/owners -H "Authorization: Bearer $KEY" \
+    | python3 -c 'import sys,json; print(json.load(sys.stdin)[0]["owner"]["id"])' 2>/dev/null || true)
+  if [[ -z "$OWNER" ]]; then
+    echo "ERROR: could not fetch owner ID — check render_api_key in terraform.tfvars."; exit 1
+  fi
+  sed -i '' "s|render_owner_id = \".*\"|render_owner_id = \"$OWNER\"|" "$TF/terraform.tfvars"
+  echo ">>> render_owner_id set to $OWNER"
+fi
+
+# A leftover placeholder token would create a broken registry credential: blank it.
+sed -i '' 's|^ghcr_token[[:space:]]*=[[:space:]]*"ghp_x*".*|ghcr_token      = ""|' "$TF/terraform.tfvars"
+
 run() { # run <logfile> <banner> <cmd...>
   local logfile="$LOG/$1"; shift
   local banner="$1"; shift
