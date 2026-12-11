@@ -15,7 +15,6 @@ terraform/               Render provider, PostgreSQL, Docker web service (GHCR)
 k8s/                     Kubernetes manifests + kind multi-node cluster config
 .github/workflows/       Build & push the image to GHCR
 docs/RUNBOOK.md          Step-by-step commands (run these yourself)
-docs/REPORT.md           Report template to fill with your screenshots
 ```
 
 ## Quick start
