@@ -32,7 +32,7 @@ resource "render_registry_credential" "ghcr" {
 # ---------------------------------------------------------------------------
 resource "render_web_service" "web" {
   name              = "pizzawsb"
-  plan              = "starter" # the TF provider does not accept "free" for web services
+  plan              = var.web_plan
   region            = var.region
   health_check_path = "/health"
 

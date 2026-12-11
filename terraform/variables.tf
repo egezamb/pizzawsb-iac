@@ -57,3 +57,9 @@ variable "postgres_version" {
   description = "PostgreSQL major version. One of: 11-18."
   default     = "16"
 }
+
+variable "web_plan" {
+  type        = string
+  description = "Render plan for the web service. \"free\" needs no card; paid plans (starter, ...) need billing info."
+  default     = "free"
+}

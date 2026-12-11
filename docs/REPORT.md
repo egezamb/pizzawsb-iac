@@ -58,7 +58,7 @@ the image and injects the database connection string. Secrets live in
 
 > [WRITE YOUR OWN OBSERVATIONS: what the declarative workflow gave you
 >  (idempotency, a reviewable plan before changes, one command to tear down),
->  and anything that surprised you — e.g. the provider rejecting "free" for a
+>  and anything that surprised you — e.g. the free plan needing no payment card for a
 >  web service, or how the in-place update behaved.]
 
 ---
